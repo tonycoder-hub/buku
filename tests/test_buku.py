@@ -1221,6 +1221,9 @@ def test_convert_bookmark_set_rss_is_valid_xml():
         [",##tag##,", " :_tag_:\n"],
         [",##tag##,!!tag!!,", " :_tag_:\n"],
         [",home / personal,", " :home_personal:\n"],
+        [",café,ünï,", " :café:ünï:\n"],
+        [",кот,пёс,", " :кот:пёс:\n"],
+        [",日本語 タグ,", " :日本語_タグ:\n"],
     ],
 )
 def test_convert_tags_to_org_mode_tags(tags, data):

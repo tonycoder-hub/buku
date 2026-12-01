@@ -3580,7 +3580,7 @@ def convert_tags_to_org_mode_tags(tags: str) -> str:
     """convert buku tags to org-mode compatible tags."""
     if tags != DELIM:
         buku_tags = tags.split(DELIM)[1:-1]
-        buku_tags = [re.sub(r'[^a-zA-Z0-9_@]', ' ', tag) for tag in buku_tags]
+        buku_tags = [re.sub(r'[^\w@]', ' ', tag) for tag in buku_tags]
         buku_tags = [re.sub(r'\s+', ' ', tag) for tag in buku_tags]
         buku_tags = taglist(x.replace(' ', '_') for x in buku_tags)
         if buku_tags:
